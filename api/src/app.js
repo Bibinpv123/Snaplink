@@ -7,6 +7,8 @@ import pinoHttp from "pino-http";
 import mongoose from "mongoose";
 import { env } from "./config/env.js";
 import { redis } from "./config/redis.js";
+import { ZodError } from "zod";
+import authRoutes from "./routes/auth.routes.js";
 
 export const app = express();
 app.set("trust proxy", 1); // behind a load balancer, read the real user's IP
@@ -21,12 +23,17 @@ app.get("/health", async (req, res) => {
     .catch(() => false);
   res.status(db ? 200 : 503).json({ db, cache }); // Redis down = degraded, not dead
 });
-// routes are added on Day 9 and Day 10
+app.use("/api/auth", authRoutes); // Day 10 adds link and redirect routes here
 
 app.use((err, req, res, next) => {
-  // one place that catches every error
+  if (err instanceof ZodError)
+    // bad input = user's fault, not ours
+    return res.status(400).json({
+      error: "Invalid input",
+      details: err.issues.map((i) => `${i.path.join(".")}: ${i.message}`),
+    });
   req.log.error(err);
   res
     .status(err.status || 500)
-    .json({ error: err.status ? err.message : "Internal error" }); // never leak internals
+    .json({ error: err.status ? err.message : "Internal error" });
 });
