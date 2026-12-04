@@ -3,6 +3,9 @@ import { app } from "./app.js";
 import { env } from "./config/env.js";
 import { connectDb } from "./config/db.js";
 import { redis } from "./config/redis.js";
+import "./models/user.model.js";
+import "./models/link.model.js";
+import "./models/click.model.js";
 
 await connectDb(env.mongoUri);
 const server = app.listen(env.port, () => console.log(`API on :${env.port}`));
