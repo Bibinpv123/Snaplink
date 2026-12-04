@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d93a26"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="40" y="38" font-size="22" font-weight="700" fill="#10201c">SnapLink: final design (Week 10)</text>
+
+  <!-- Row 1: browser, CDN, S3 -->
+  <rect x="40" y="60" width="170" height="70" rx="10" fill="#e8f1ff" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="125" y="90" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">User's browser</text>
+  <text x="125" y="112" font-size="13" text-anchor="middle" fill="#4d615b">dashboard + link taps</text>
+
+  <rect x="330" y="60" width="220" height="70" rx="10" fill="#e8f1ff" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="440" y="90" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">CloudFront (CDN)</text>
+  <text x="440" y="112" font-size="13" text-anchor="middle" fill="#4d615b">HTTPS + fast in India</text>
+
+  <rect x="680" y="60" width="220" height="70" rx="10" fill="#e8f1ff" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="790" y="90" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">S3: React app</text>
+  <text x="790" y="112" font-size="13" text-anchor="middle" fill="#4d615b">cheap hosting, no server</text>
+
+  <line x1="210" y1="95" x2="328" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="550" y1="95" x2="678" y2="95" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="614" y="85" font-size="12" text-anchor="middle" fill="#4d615b">static files</text>
+
+  <!-- ALB -->
+  <line x1="440" y1="130" x2="440" y2="198" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="452" y="170" font-size="12" fill="#4d615b">/api/*  and  /r/* (redirects)</text>
+  <rect x="330" y="200" width="220" height="70" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+  <text x="440" y="230" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Load balancer (ALB)</text>
+  <text x="440" y="252" font-size="13" text-anchor="middle" fill="#4d615b">spreads traffic over servers</text>
+
+  <!-- Node servers -->
+  <line x1="400" y1="270" x2="335" y2="338" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="480" y1="270" x2="545" y2="338" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="340" width="180" height="70" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+  <text x="330" y="370" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Node API</text>
+  <text x="330" y="392" font-size="13" text-anchor="middle" fill="#4d615b">shorten + redirect</text>
+  <rect x="460" y="340" width="180" height="70" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+  <text x="550" y="370" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Node API</text>
+  <text x="550" y="392" font-size="13" text-anchor="middle" fill="#4d615b">shorten + redirect</text>
+  <text x="398" y="432" font-size="12" font-style="italic" fill="#2e8b57">2-4 servers, auto scaling for TV spikes</text>
+
+  <!-- Redirect path arrows (red, numbered) -->
+  <line x1="265" y1="410" x2="155" y2="498" stroke="#d93a26" stroke-width="2.5" marker-end="url(#r)"/>
+  <circle cx="196" cy="452" r="12" fill="#d93a26"/>
+  <text x="196" y="457" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+  <text x="112" y="452" font-size="12" font-weight="600" text-anchor="middle" fill="#d93a26">check cache</text>
+
+  <line x1="345" y1="410" x2="420" y2="618" stroke="#d93a26" stroke-width="2.5" marker-end="url(#r)"/>
+  <circle cx="374" cy="490" r="12" fill="#d93a26"/>
+  <text x="374" y="495" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+  <text x="392" y="520" font-size="12" font-weight="600" fill="#d93a26">on a miss</text>
+
+  <line x1="600" y1="410" x2="815" y2="498" stroke="#d93a26" stroke-width="2.5" marker-end="url(#r)"/>
+  <circle cx="700" cy="451" r="12" fill="#d93a26"/>
+  <text x="700" y="456" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+  <text x="718" y="440" font-size="12" font-weight="600" fill="#d93a26">publish click</text>
+
+  <!-- Redis -->
+  <rect x="40" y="500" width="210" height="70" rx="10" fill="#fff4e0" stroke="#d48a00" stroke-width="2"/>
+  <text x="145" y="530" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Redis cache</text>
+  <text x="145" y="552" font-size="13" text-anchor="middle" fill="#4d615b">copies of hot links, ~1 ms</text>
+
+  <!-- SQS + worker -->
+  <rect x="740" y="500" width="200" height="70" rx="10" fill="#f3e8ff" stroke="#7b4fd0" stroke-width="2"/>
+  <text x="840" y="530" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">SQS queue</text>
+  <text x="840" y="552" font-size="13" text-anchor="middle" fill="#4d615b">click events wait here</text>
+
+  <line x1="850" y1="570" x2="850" y2="638" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="760" y="640" width="200" height="70" rx="10" fill="#f3e8ff" stroke="#7b4fd0" stroke-width="2"/>
+  <text x="860" y="670" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Click worker</text>
+  <text x="860" y="692" font-size="13" text-anchor="middle" fill="#4d615b">saves clicks in background</text>
+
+  <!-- MongoDB -->
+  <rect x="300" y="620" width="360" height="90" rx="10" fill="#fff4e0" stroke="#d48a00" stroke-width="2"/>
+  <text x="480" y="652" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">MongoDB replica set</text>
+  <text x="480" y="674" font-size="13" text-anchor="middle" fill="#4d615b">1 primary + 2 copies</text>
+  <text x="480" y="694" font-size="13" text-anchor="middle" fill="#4d615b">links, users, clicks, daily totals</text>
+
+  <line x1="760" y1="675" x2="662" y2="668" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="711" y="725" font-size="12" text-anchor="middle" fill="#4d615b">saves clicks + totals</text>
+
+  <!-- Ops, around everything -->
+  <text x="1075" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="#4d615b">AROUND EVERYTHING</text>
+  <rect x="980" y="200" width="190" height="70" rx="10" fill="#f5f5f5" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1075" y="230" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">CloudWatch</text>
+  <text x="1075" y="252" font-size="13" text-anchor="middle" fill="#4d615b">logs, graphs, alarms</text>
+  <rect x="980" y="300" width="190" height="70" rx="10" fill="#f5f5f5" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1075" y="330" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">GitHub Actions</text>
+  <text x="1075" y="352" font-size="13" text-anchor="middle" fill="#4d615b">test + deploy on merge</text>
+
+  <!-- Legend -->
+  <line x1="40" y1="755" x2="1160" y2="755" stroke="#dbe5e1" stroke-width="1"/>
+  <text x="40" y="782" font-size="14" fill="#10201c"><tspan font-weight="700" fill="#d93a26">Redirect path (red): </tspan>1 check Redis (hit = done in ~1 ms)  →  2 on a miss, read MongoDB and fill Redis  →  3 publish click to the queue  →  return 302</text>
+  <text x="40" y="805" font-size="13" fill="#4d615b">Colours: blue = edge (user-facing)   green = compute   orange = data   purple = background work   grey dashed = operations</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="40" y="40" font-size="22" font-weight="700" fill="#10201c">Version 1 (Week 2): the simplest thing that works</text>
+
+  <!-- Browser -->
+  <rect x="60" y="90" width="200" height="70" rx="10" fill="#e8f1ff" stroke="#3b6fd8" stroke-width="2"/>
+  <text x="160" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Browser</text>
+  <text x="160" y="142" font-size="13" text-anchor="middle" fill="#4d615b">dashboard + link taps</text>
+
+  <!-- Node -->
+  <rect x="350" y="90" width="200" height="70" rx="10" fill="#e9f7ef" stroke="#2e8b57" stroke-width="2"/>
+  <text x="450" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">Node server</text>
+  <text x="450" y="142" font-size="13" text-anchor="middle" fill="#4d615b">shorten + redirect</text>
+
+  <!-- Mongo -->
+  <rect x="640" y="90" width="200" height="70" rx="10" fill="#fff4e0" stroke="#d48a00" stroke-width="2"/>
+  <text x="740" y="120" font-size="16" font-weight="700" text-anchor="middle" fill="#10201c">MongoDB</text>
+  <text x="740" y="142" font-size="13" text-anchor="middle" fill="#4d615b">links, users, clicks</text>
+
+  <line x1="260" y1="125" x2="348" y2="125" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="550" y1="125" x2="638" y2="125" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+
+  <text x="450" y="185" font-size="13" font-weight="600" text-anchor="middle" fill="#d93a26">SPOF: dies = site down</text>
+  <text x="740" y="185" font-size="13" font-weight="600" text-anchor="middle" fill="#d93a26">SPOF: dies = site down</text>
+
+  <text x="40" y="240" font-size="15" font-weight="700" fill="#10201c">Problems (each one is fixed later in the course):</text>
+  <text x="40" y="266" font-size="14" fill="#10201c">1. Every box is a single point of failure (SPOF).</text>
+  <text x="40" y="288" font-size="14" fill="#10201c">2. Every redirect hits the database: no cache.</text>
+  <text x="40" y="310" font-size="14" fill="#10201c">3. One server cannot survive a 5x TV-ad spike.</text>
+</svg>
