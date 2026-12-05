@@ -10,7 +10,7 @@ const linkSchema = new Schema(
   { timestamps: true },
 );
 
-linkSchema.index({ userId: 1, createdAt: -1 }); // "my links, newest first"
+linkSchema.index({ userId: 1, _id: -1 }); // "my links, newest first" (_id starts with a timestamp)
 linkSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 }); // TTL: delete AT expiresAt
 
 export const Link = model("Link", linkSchema);

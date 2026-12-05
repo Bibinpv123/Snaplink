@@ -39,8 +39,13 @@ Date: 2026-12-04
 | Index                            | Serves which query / rule                                        |
 | -------------------------------- | ---------------------------------------------------------------- |
 | `code` (unique)                  | **Redirect** looks up by code; guarantees no two links share a code |
-| `{ userId: 1, createdAt: -1 }`   | Dashboard: "my links, newest first"                              |
+| `{ userId: 1, _id: -1 }`         | Dashboard: "my links, newest first" (cursor pagination by `_id`) |
 | `expiresAt` (TTL)                | MongoDB deletes expired links automatically                      |
+
+Why `_id` and not `createdAt` (changed on Day 10): the list API sorts by `_id` and uses it as
+the cursor. An ObjectId starts with its creation timestamp, so `_id` order = creation order,
+and unlike `createdAt` it is unique, so the cursor never skips or repeats a link.
+The index must match the query's sort, or MongoDB sorts all of a user's links in memory.
 
 ## 3. clicks (raw, temporary)
 

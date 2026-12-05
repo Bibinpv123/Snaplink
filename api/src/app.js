@@ -9,6 +9,8 @@ import { env } from "./config/env.js";
 import { redis } from "./config/redis.js";
 import { ZodError } from "zod";
 import authRoutes from "./routes/auth.routes.js";
+import linkRoutes from "./routes/links.routes.js";
+import redirectRoutes from "./routes/redirect.routes.js";
 
 export const app = express();
 app.set("trust proxy", 1); // behind a load balancer, read the real user's IP
@@ -23,7 +25,9 @@ app.get("/health", async (req, res) => {
     .catch(() => false);
   res.status(db ? 200 : 503).json({ db, cache }); // Redis down = degraded, not dead
 });
-app.use("/api/auth", authRoutes); // Day 10 adds link and redirect routes here
+app.use("/api/auth", authRoutes);
+app.use("/api/links", linkRoutes);
+app.use("/", redirectRoutes); // keep LAST: /:code matches any single path
 
 app.use((err, req, res, next) => {
   if (err instanceof ZodError)
